@@ -1,11 +1,10 @@
 import { Link } from 'react-router-dom'
 import { useTournamentStore } from '../store/tournamentStore'
+import { shallow } from 'zustand/shallow'
 
 export function Results() {
-  const { simulated, resetRun } = useTournamentStore((s) => ({
-    simulated: s.simulated,
-    resetRun: s.resetRun,
-  }))
+  const simulated = useTournamentStore((s) => s.simulated)
+  const resetRun = useTournamentStore((s) => s.resetRun)
 
   return (
     <div className="space-y-6">

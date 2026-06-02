@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { useEffect, useMemo, useState } from 'react'
+import { shallow } from 'zustand/shallow'
 import { loadAllTournamentData } from '../../services/dataLoader'
 import { useTournamentStore } from '../../store/tournamentStore'
 
@@ -12,15 +13,12 @@ const STEP_LABEL: Record<string, string> = {
 }
 
 export function DataBootstrapper({ children }: { children: ReactNode }) {
-  const { data, dataLoad, setDataLoading, applyProgress, setDataReady, setDataError } =
-    useTournamentStore((s) => ({
-      data: s.data,
-      dataLoad: s.dataLoad,
-      setDataLoading: s.setDataLoading,
-      applyProgress: s.applyProgress,
-      setDataReady: s.setDataReady,
-      setDataError: s.setDataError,
-    }))
+  const data = useTournamentStore((s) => s.data)
+  const dataLoad = useTournamentStore((s) => s.dataLoad)
+  const setDataLoading = useTournamentStore((s) => s.setDataLoading)
+  const applyProgress = useTournamentStore((s) => s.applyProgress)
+  const setDataReady = useTournamentStore((s) => s.setDataReady)
+  const setDataError = useTournamentStore((s) => s.setDataError)
 
   const [bootAttempted, setBootAttempted] = useState(false)
 

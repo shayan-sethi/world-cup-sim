@@ -1,14 +1,13 @@
 import { Link } from 'react-router-dom'
 import { TeamPicker } from '../components/TeamPicker/TeamPicker'
 import { useTournamentStore } from '../store/tournamentStore'
+import { shallow } from 'zustand/shallow'
 
 export function Home() {
-  const { data, userTeamId, setUserTeamId, resetRun } = useTournamentStore((s) => ({
-    data: s.data,
-    userTeamId: s.userTeamId,
-    setUserTeamId: s.setUserTeamId,
-    resetRun: s.resetRun,
-  }))
+  const data = useTournamentStore((s) => s.data)
+  const userTeamId = useTournamentStore((s) => s.userTeamId)
+  const setUserTeamId = useTournamentStore((s) => s.setUserTeamId)
+  const resetRun = useTournamentStore((s) => s.resetRun)
 
   if (!data) return null
 

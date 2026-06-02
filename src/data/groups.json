@@ -1,4 +1,50 @@
 {
-  "A": ["USA", "BRA", "ARG", "MEX"]
+  "A": [
+    "ARG",
+    "GER",
+    "COL",
+    "KOR"
+  ],
+  "B": [
+    "FRA",
+    "URU",
+    "DEN",
+    "IRN"
+  ],
+  "C": [
+    "ENG",
+    "USA",
+    "JPN",
+    "AUT"
+  ],
+  "D": [
+    "BRA",
+    "MAR",
+    "SRB",
+    "ECU"
+  ],
+  "E": [
+    "NED",
+    "BEL",
+    "POL",
+    "KSA"
+  ],
+  "F": [
+    "ESP",
+    "CRO",
+    "SEN",
+    "TUR"
+  ],
+  "G": [
+    "POR",
+    "MEX",
+    "SWE",
+    "CIV"
+  ],
+  "H": [
+    "ITA",
+    "SUI",
+    "AUS",
+    "UKR"
+  ]
 }
-

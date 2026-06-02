@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import { shallow } from 'zustand/shallow'
 import { simulateMatch } from '../../engine/simulationEngine'
 import { useTournamentStore } from '../../store/tournamentStore'
 import type { Fixture } from '../../types/tournament'
@@ -8,13 +9,11 @@ function groupKey(f: Fixture) {
 }
 
 export function GroupStage() {
-  const { data, seed, simulated, addSimulatedMatch, userTeamId } = useTournamentStore((s) => ({
-    data: s.data,
-    seed: s.seed,
-    simulated: s.simulated,
-    addSimulatedMatch: s.addSimulatedMatch,
-    userTeamId: s.userTeamId,
-  }))
+  const data = useTournamentStore((s) => s.data)
+  const seed = useTournamentStore((s) => s.seed)
+  const simulated = useTournamentStore((s) => s.simulated)
+  const addSimulatedMatch = useTournamentStore((s) => s.addSimulatedMatch)
+  const userTeamId = useTournamentStore((s) => s.userTeamId)
 
   const [busy, setBusy] = useState(false)
 
