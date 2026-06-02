@@ -123,3 +123,5 @@ export function DataBootstrapper({ children }: { children: ReactNode }) {
   return <>{children}</>
 }
 
+export default DataBootstrapper
+
