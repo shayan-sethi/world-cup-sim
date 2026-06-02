@@ -1,0 +1,60 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg: 250 250 252;
+    --panel: 255 255 255;
+    --text: 15 23 42;
+    --muted: 100 116 139;
+    --border: 226 232 240;
+    --brand: 124 58 237;
+    --brand-2: 56 189 248;
+    --danger: 239 68 68;
+    --shadow: 0 10px 25px rgba(2, 6, 23, 0.08);
+  }
+  /* Class-based dark mode variables: when <html> has the `dark` class. */
+  :root.dark {
+    --bg: 10 11 16;
+    --panel: 18 19 28;
+    --text: 226 232 240;
+    --muted: 148 163 184;
+    --border: 51 65 85;
+    --brand: 167 139 250;
+    --brand-2: 56 189 248;
+    --danger: 248 113 113;
+    --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  }
+
+  html,
+  body {
+    height: 100%;
+  }
+
+  body {
+    margin: 0;
+    color: rgb(var(--text));
+    background: rgb(var(--bg));
+    font-feature-settings: 'ss01' 1, 'cv11' 1;
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-2xl border border-slate-200/70 bg-white/70 backdrop-blur shadow-[var(--shadow)] dark:border-slate-700/60 dark:bg-slate-900/50;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn-primary {
+    @apply btn text-white shadow-sm;
+    background: linear-gradient(135deg, rgb(var(--brand)), rgb(var(--brand-2)));
+  }
+  .btn-ghost {
+    @apply btn border border-slate-200 bg-white/60 text-slate-900 hover:bg-white dark:border-slate-700/60 dark:bg-slate-900/40 dark:text-slate-100 dark:hover:bg-slate-900/70;
+  }
+  .chip {
+    @apply inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-semibold;
+  }
+}

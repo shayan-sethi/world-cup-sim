@@ -1,0 +1,15 @@
+[
+  {
+    "city": "Miami",
+    "country": "USA",
+    "stadium": "Hard Rock Stadium",
+    "climate": "tropical",
+    "avgTempJune_C": 31,
+    "humidity": "high",
+    "altitude_m": 2,
+    "groups": ["A"],
+    "lat": 25.9,
+    "lon": -80.2
+  }
+]
+
